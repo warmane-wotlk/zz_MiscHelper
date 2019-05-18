@@ -1,0 +1,31 @@
+## Interface:30300
+## Title: MiscHelper
+## Notes: Misc things to make your life easier
+## Notes-deDE: Verschiedene Dinge um das Leben zu vereinfachen
+## Author: Rilgamon
+## Version: 1.6
+## X-WoWI-ID: 15492
+## SavedVariables: zz_MiscHelper
+## SavedVariablesPerCharacter: zz_MiscHelperCharDB
+## LoadManagers: AddonLoader
+## X-LoadOn-Always: delayed
+ 
+Libs\embeds.xml
+init.lua
+locale_enUS.lua
+locale_deDE.lua
+
+core.lua
+
+Mods\autogreed.lua
+Mods\autoport.lua
+Mods\noduel.lua
+Mods\autogroup.lua
+Mods\bopconfirm.lua
+Mods\lootconfirm.lua
+Mods\deconfirm.lua
+Mods\sellgrey.lua
+Mods\passdragon.lua
+Mods\autorepair.lua
+Mods\greedorbs.lua
+#Mods\test.lua
