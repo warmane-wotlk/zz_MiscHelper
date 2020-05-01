@@ -1,3 +1,6 @@
+-- test link format
+-- |cff1eff00|Hitem:39152:0:0:0:0:0:0:0:80|h[처방전: 두꺼운 서리매듭 붕대]|h|r
+--
 local message = {
   ["enUS"] = "Greed or disentchant blue and green",
   ["koKR"] = "녹템이나 파템 마출 및 차비",
@@ -15,24 +18,20 @@ local function modFunc()
 			local _, _, _, quality, bop, _, _, canDE = GetLootRollItemInfo(id)
 			if(quality == 2 and not bop) then
 				RollOnLoot(id, canDE and 3 or 2)
-			--Added by Sunmudang
-			elseif(quality == 2 and bop) then
+			elseif (quality == 2 and bop) then
 				local link = GetLootRollItemLink(id)
-				local _, _, _, _, itemId,_ = string.find(link, "^|%x+|Hitem:(%-?%d+):(%d+):(%d+):(%d+):(%d+):(%d+):(%-?%d+):(%-?%d+)")
-				if ( itemid == 39152 ) then				-- 두꺼운 서리붕대
+				local _, _, _, _, itemId,_ = string.find(link, "|?c?f?f?(%x*)|?H?([^:]*):?(%d+):?(%d*):?(%d*):?(%d*):?(%d*):?(%d*):?(%-?%d*):?(%-?%d*):?(%d*)|?h?%[?([^%[%]]*)%]?|?h?|?r?")
+				if ( itemId == "39152" ) then				-- 두꺼운 서리붕대
 					RollOnLoot(id, 2)
 				end
-			--End by Sunmudang
 			elseif(quality == 3 and bop) then
 				RollOnLoot(id, canDE and 3 or 2)
 			elseif(quality == 3 and not bop) then
-				--Added by Sunmudang
 				local link = GetLootRollItemLink(id)
-				local _, _, _, _, itemId,_ = string.find(link, "^|%x+|Hitem:(%-?%d+):(%d+):(%d+):(%d+):(%d+):(%d+):(%-?%d+):(%-?%d+)")
-				if ( itemid == 49908 ) then				-- primordial-saronite
+				local _, _, _, _, itemId,_ = string.find(link, "|?c?f?f?(%x*)|?H?([^:]*):?(%d+):?(%d*):?(%d*):?(%d*):?(%d*):?(%d*):?(%-?%d*):?(%-?%d*):?(%d*)|?h?%[?([^%[%]]*)%]?|?h?|?r?")
+				if ( itemId == "49908" ) or ( itemId == "43102" ) then	-- primordial-saronite, frost orbs
 					RollOnLoot(id, 1)
 				else
-				--End by Sunmudang
 					RollOnLoot(id, 2)
 				end
 			end
