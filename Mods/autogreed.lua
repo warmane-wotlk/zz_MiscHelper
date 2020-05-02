@@ -15,24 +15,18 @@ local function modFunc()
 			if (not id) then
 				return
 			end
-			local _, _, _, quality, bop, _, _, canDE = GetLootRollItemInfo(id)
-			if(quality == 2 and not bop) then
+			local _, _, _, quality, bop, canNeed, _, canDE = GetLootRollItemInfo(id)
+			if quality == 2 then
 				RollOnLoot(id, canDE and 3 or 2)
-			elseif (quality == 2 and bop) then
-				local link = GetLootRollItemLink(id)
-				local _, _, _, _, itemId,_ = string.find(link, "|?c?f?f?(%x*)|?H?([^:]*):?(%d+):?(%d*):?(%d*):?(%d*):?(%d*):?(%d*):?(%-?%d*):?(%-?%d*):?(%d*)|?h?%[?([^%[%]]*)%]?|?h?|?r?")
-				if ( itemId == "39152" ) then				-- 두꺼운 서리붕대
-					RollOnLoot(id, 2)
-				end
-			elseif(quality == 3 and bop) then
+			elseif quality == 3 and bop then
 				RollOnLoot(id, canDE and 3 or 2)
 			elseif(quality == 3 and not bop) then
 				local link = GetLootRollItemLink(id)
 				local _, _, _, _, itemId,_ = string.find(link, "|?c?f?f?(%x*)|?H?([^:]*):?(%d+):?(%d*):?(%d*):?(%d*):?(%d*):?(%d*):?(%-?%d*):?(%-?%d*):?(%d*)|?h?%[?([^%[%]]*)%]?|?h?|?r?")
-				if ( itemId == "49908" ) or ( itemId == "43102" ) then	-- primordial-saronite, frost orbs
-					RollOnLoot(id, 1)
+				if itemId == "49908" or itemId == "43102" then	-- primordial-saronite, frost orbs
+					RollOnLoot(id, canNeed and 1 or 2)
 				else
-					RollOnLoot(id, 2)
+					RollOnLoot(id, canDE and 3 or 2)
 				end
 			end
 		end,
