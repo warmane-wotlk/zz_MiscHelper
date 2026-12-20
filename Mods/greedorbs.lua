@@ -1,6 +1,6 @@
 local message = {
   ["enUS"] = "Autogreed Runed Orb",
-  ["koKR"] = "얼어붙은 보주 차비",
+  ["koKR"] = "룬문자 구슬 차비",
   ["deDE"] = "Gier f\195\188r runenbeschriebene Kugeln"
 }
 local mod

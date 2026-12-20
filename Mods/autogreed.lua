@@ -6,12 +6,17 @@ local message = {
   ["koKR"] = "녹템이나 파템 마출 및 차비",
   ["deDE"] = "Gier/Entzaubern von gr\195\188nem/blauem Loot"
 }
+-- 입찰(주사위) 대상 아이템 ID 변수
+local PRIMORDIAL_SARONITE_ID = "49908" -- 태고의 사로나이트 (Primordial Saronite)
+local FROST_ORB_ID = "43102"           -- 얼어붙은 보주 (Frozen Orb)
+local CRUSADER_ORB_ID = "47242"        -- 성전사의 보주 (Crusader Orb)
+
 local mod
 local function modFunc()
 	zzMiscHelper_Register(
 		"autogreed",
 		"START_LOOT_ROLL",
-		function (id,...)
+		function(id, ...)
 			if (not id) then
 				return
 			end
@@ -20,18 +25,29 @@ local function modFunc()
 				RollOnLoot(id, canDE and 3 or 2)
 			elseif quality == 3 and bop then
 				RollOnLoot(id, canDE and 3 or 2)
-			elseif(quality == 3 and not bop) then
+			elseif (quality == 3 and not bop) then
 				local link = GetLootRollItemLink(id)
-				local _, _, _, _, itemId,_ = string.find(link, "|?c?f?f?(%x*)|?H?([^:]*):?(%d+):?(%d*):?(%d*):?(%d*):?(%d*):?(%d*):?(%-?%d*):?(%-?%d*):?(%d*)|?h?%[?([^%[%]]*)%]?|?h?|?r?")
-				if itemId == "49908" or itemId == "43102" then	-- primordial-saronite, frost orbs
+				local _, _, _, _, itemId, _ = string.find(link, "|?c?f?f?(%x*)|?H?([^:]*):?(%d+):?(%d*):?(%d*):?(%d*):?(%d*):?(%d*):?(%-?%d*):?(%-?%d*):?(%d*)|?h?%[?([^%[%]]*)%]?|?h?|?r?")
+				if itemId == PRIMORDIAL_SARONITE_ID or itemId == FROST_ORB_ID or itemId == CRUSADER_ORB_ID then
 					RollOnLoot(id, canNeed and 1 or 2)
 				else
 					RollOnLoot(id, canDE and 3 or 2)
 				end
 			end
 		end,
-	message[GetLocale()] or message["enUS"])
-	if(mod) then mod:UnregisterEvent("PLAYER_LOGIN") end
+		message[GetLocale()] or message["enUS"]
+	)
+	if (mod) then
+		mod:UnregisterEvent("PLAYER_LOGIN")
+	end
+end
+
+if (IsAddOnLoaded("AddonLoader") == 1) then
+	modFunc()
+else
+	mod = CreateFrame("Frame")
+	mod:RegisterEvent("PLAYER_LOGIN")
+	mod:SetScript("OnEvent", modFunc)
 end
 
 if(IsAddOnLoaded("AddonLoader")==1) then

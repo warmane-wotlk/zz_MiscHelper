@@ -2,8 +2,8 @@
 ## Title: MiscHelper
 ## Notes: Misc things to make your life easier
 ## Notes-deDE: Verschiedene Dinge um das Leben zu vereinfachen
-## Author: Rilgamon
-## Version: 1.6
+## Author: Rilgamon, Sunmudang
+## Version: 1.7
 ## X-WoWI-ID: 15492
 ## SavedVariables: zz_MiscHelper
 ## SavedVariablesPerCharacter: zz_MiscHelperCharDB
